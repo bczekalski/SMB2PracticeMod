@@ -1,12 +1,14 @@
 #include "textinfo.h"
 
 #include <stdarg.h>
-#include "../mkb/mkb.h"
-#include "../systems/pref.h"
-#include "../utils/draw.h"
-#include "../utils/macro_utils.h"
-#include "../utils/timerdisp.h"
+
+#include "mkb/mkb.h"
+
 #include "mods/hide_sprites.h"
+#include "systems/pref.h"
+#include "utils/draw.h"
+#include "utils/macro_utils.h"
+#include "utils/timerdisp.h"
 
 namespace textinfo {
 
@@ -125,7 +127,7 @@ void draw_aligned(Slot slot, GXColor color, char *format, ...) {
     va_end(args);
 }
 
-// Aligns the time according to get_slot_x_alignment; the prefix gets automatically moved to the
+// Aligns the time according to pos_x; the prefix gets automatically moved to the
 // left depending on string length
 void draw_timer_main(Slot slot,
                      GXColor color,
