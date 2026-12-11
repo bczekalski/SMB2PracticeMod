@@ -5,6 +5,7 @@
 #include "storyreset.h"
 #include "systems/goal.h"
 #include "systems/pref.h"
+#include "systems/pad.h"
 #include "systems/savest.h"
 #include "systems/textinfo.h"
 #include "utils/draw.h"
