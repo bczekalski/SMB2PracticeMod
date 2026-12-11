@@ -51,6 +51,13 @@ void reset_flag() {
     s_can_incr_death_counter = false;
 }
 
+void reset_deaths_on_key_press() {
+    //The ANNE Function
+    if (pad::button_down(mkb::PAD_TRIGGER_R) || pad::button_pressed(mkb::PAD_BUTTON_B)){
+        reset_death_counters();
+    }
+}
+
 void reset_death_counters() {
     for (u16 k = 0; k < WORLD_COUNT; k++) {
         s_world_death_count[k] = 0;
@@ -97,6 +104,7 @@ void count_deaths() {
     }
 }
 
+
 void tick() {
     if (storyreset::should_reset_run()) {
         reset_death_counters();
@@ -114,13 +122,6 @@ void tick() {
 
     // Only after we're done doing death checks for this frame do we update s_previous_frame_action
     s_previous_frame_action = savest::get_last_action();
-}
-
-void reset_deaths_on_key_press() {
-    //The ANNE Function
-    if (pad::button_down(mkb::PAD_BUTTON_R) || pad::button_press(mkb::PAD_BUTTON_B)){
-        reset_death_counters();
-    }
 }
 
 bool should_display_death_counter() {
