@@ -109,8 +109,17 @@ void tick() {
     update_flag_on_state_release();
     count_deaths();
 
+    reset_deaths_on_key_press();
+
     // Only after we're done doing death checks for this frame do we update s_previous_frame_action
     s_previous_frame_action = savest::get_last_action();
+}
+
+void reset_deaths_on_key_press() {
+    //The ANNE Function
+    if (pad::button_down(mkb::PAD_BUTTON_R) || pad::button_press(mkb::PAD_BUTTON_B)){
+        reset_death_counters();
+    }
 }
 
 bool should_display_death_counter() {
@@ -144,9 +153,9 @@ bool should_not_display_counter_at_all() {
 }
 
 void disp() {
-    if (should_not_display_counter_at_all()) {
-        return;
-    }
+    //if (should_not_display_counter_at_all()) {
+    //    return;
+    //}
 
     if (should_display_death_counter()) {
         // Technically not a timer, but we can still use this function without specifying any
